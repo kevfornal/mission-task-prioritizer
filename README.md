@@ -13,7 +13,9 @@ As part of an Operational Excellence (OpEx) and Lean engineering initiative, I b
 Radar modernization programs face strict schedule constraints and Earned Value Management (EVM) targets. When the engineering backlog grows, program managers often struggle to objectively prioritize work due to information silos.
 
 -The Pain: Highly-paid Systems Engineers waste hours in weekly Control Board meetings manually debating what to fix next.
+
 -The Impact: Slower cycle times, delayed integration testing, and schedule slip on critical radar upgrades.
+
 -The Solution: A lightweight, automated triage application that intakes engineering tasks, scores them against a standardized programmatic rubric, and outputs an objective priority queue.
 
 🧮 How It Works: The Scoring Algorithm
@@ -23,8 +25,11 @@ The app computes a priority score using a calibrated deterministic formula adapt
 $$Score = \frac{Urgency + Impact + Risk}{Effort}$$
 
 -Urgency (1-5): How soon does the Fleet or testing facility need this? (e.g., 5 = Blocks imminent live-fire test).
+
 -Impact (1-5): Does this resolve a critical system failure or improve radar sensitivity/range?
+
 -Risk (1-5): What is the programmatic/safety risk of not doing this task? (e.g., 5 = Potential loss of mission capability).
+
 -Effort (1-5): How many engineering hours/sprints will this consume?
 
 Why divide by Effort? (Return on Engineering Effort)
@@ -49,6 +54,7 @@ bundle install
 
 # 2. Setup the local SQLite database
 rails db:migrate
+cd mission_prioritizer
 
 # 3. Boot the local server and visit http://localhost:3000
 rails server
